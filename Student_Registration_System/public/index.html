@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Registration</title>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <input type="text" id="name" placeholder="Student Name">
+    <br><br>
+
+    <input type="text" id="regno" placeholder="Register Number">
+    <br><br>
+
+    <button onclick="addStudent()">Submit</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        async function addStudent() {
+
+            const student_name =
+                document.getElementById("name").value;
+
+            const register_number =
+                document.getElementById("regno").value;
+
+            const response = await fetch('/addStudent', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    student_name,
+                    register_number
+                })
+
+            });
+
+            const data = await response.text();
+
+            document.getElementById("result").innerHTML = data;
+        }
+
+    </script>
+
+</body>
+
+</html>
