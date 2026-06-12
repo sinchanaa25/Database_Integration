@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Protein Database Application</title>
+</head>
+<body>
+
+<h2>Protein Database Application</h2>
+
+<form id="proteinForm">
+
+    Protein Name:
+    <input type="text" id="proteinName" required>
+    <br><br>
+
+    Function:
+    <input type="text" id="proteinFunction" required>
+    <br><br>
+
+    <button type="submit">Add Protein</button>
+
+</form>
+
+<br>
+
+<button onclick="displayProteins()">Display Proteins</button>
+
+<p id="message"></p>
+
+<pre id="output"></pre>
+
+<script>
+
+document.getElementById("proteinForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const proteinName =
+        document.getElementById("proteinName").value;
+
+    const proteinFunction =
+        document.getElementById("proteinFunction").value;
+
+    const response = await fetch("/addProtein", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            proteinName,
+            proteinFunction
+        })
+    });
+
+    const result = await response.text();
+
+    document.getElementById("message").innerText = result;
+});
+
+async function displayProteins() {
+
+    const response = await fetch("/proteins");
+
+    const data = await response.json();
+
+    document.getElementById("output").textContent =
+        JSON.stringify(data, null, 2);
+}
+
+</script>
+
+</body>
+</html>
