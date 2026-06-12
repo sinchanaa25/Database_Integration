@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Gene Mutation Entry System</title>
+</head>
+
+<body>
+
+    <h2>Gene Mutation Entry System</h2>
+
+    <input type="text" id="gene_name" placeholder="Gene Name">
+
+    <input type="text" id="mutation_type" placeholder="Mutation Type">
+
+    <button onclick="addMutation()">Add Mutation</button>
+
+    <button onclick="loadMutations()">View Mutations</button>
+
+    <p id="result"></p>
+
+    <br>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Gene Name</th>
+                <th>Mutation Type</th>
+            </tr>
+        </thead>
+
+        <tbody id="mutationTable">
+        </tbody>
+
+    </table>
+
+    <script>
+
+        async function addMutation() {
+
+            const gene_name =
+                document.getElementById("gene_name").value;
+
+            const mutation_type =
+                document.getElementById("mutation_type").value;
+
+            const response = await fetch("/add-mutation", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    gene_name,
+                    mutation_type
+                })
+            });
+
+            const data = await response.text();
+
+            document.getElementById("result").innerText = data;
+
+            loadMutations();
+        }
+
+        async function loadMutations() {
+
+            const response =
+                await fetch("/mutations");
+
+            const mutations =
+                await response.json();
+
+            let rows = "";
+
+            mutations.forEach(mutation => {
+
+                rows += `
+                    <tr>
+                        <td>${mutation.id}</td>
+                        <td>${mutation.gene_name}</td>
+                        <td>${mutation.mutation_type}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("mutationTable").innerHTML = rows;
+        }
+
+        loadMutations();
+
+    </script>
+
+</body>
+
+</html>
