@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Post Registration System</title>
+</head>
+
+<body>
+
+    <h1>Post Registration System</h1>
+
+    <input type="text" id="title" placeholder="Post Title">
+    
+
+    <textarea id="content" placeholder="Post Content"></textarea>
+    
+
+    <button onclick="createPost()">Create Post</button>
+
+    <hr>
+
+    <button onclick="getPosts()">View Posts</button>
+
+    <div id="output"></div>
+
+<script>
+
+function createPost(){
+
+    let title = document.getElementById('title').value;
+    let content = document.getElementById('content').value;
+
+    fetch('/posts',{
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+            title,
+            content
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+        getPosts();
+    });
+}
+
+
+function getPosts(){
+
+    fetch('/posts')
+    .then(res=>res.json())
+    .then(posts=>{
+
+        let output = '';
+
+        posts.forEach(post=>{
+
+            output += `
+            <div>
+                <h3>${post.title}</h3>
+                <p>${post.content}</p>
+
+                <button onclick="updatePost(${post.id})">
+                    Update
+                </button>
+
+                <button onclick="deletePost(${post.id})">
+                    Delete
+                </button>
+
+                <hr>
+            </div>
+            `;
+        });
+
+        document.getElementById('output').innerHTML = output;
+
+    });
+
+}
+
+
+function updatePost(id){
+
+    let title = prompt("Enter New Title");
+    let content = prompt("Enter New Content");
+
+    fetch('/posts/' + id,{
+        method:'PUT',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+            title,
+            content
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+        getPosts();
+    });
+
+}
+
+
+function deletePost(id){
+
+    fetch('/posts/' + id,{
+        method:'DELETE'
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        alert(data.message);
+        getPosts();
+    });
+
+}
+
+</script>
+
+</body>
+</html>

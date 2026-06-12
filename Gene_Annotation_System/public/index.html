@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Gene Annotation Management System</title>
+</head>
+
+<body>
+
+    <h1>Gene Annotation Management System</h1>
+
+    <input type="text" id="gene_id" placeholder="Gene ID"><br><br>
+
+    <input type="text" id="gene_name" placeholder="Gene Name"><br><br>
+
+    <input type="text" id="organism" placeholder="Organism"><br><br>
+
+    <input type="text" id="chr_number" placeholder="Chromosome Number"><br><br>
+
+    <input type="text" id="functional_annotation"
+        placeholder="Functional Annotation"><br><br>
+
+    <button onclick="addGene()">Add</button>
+
+    <button onclick="getGenes()">Display</button>
+
+    <button onclick="updateGene()">Update</button>
+
+    <button onclick="deleteGene()">Delete</button>
+
+    <h3 id="message"></h3>
+
+    <pre id="output"></pre>
+
+    <script>
+
+        const API = "/annotations";
+
+        function addGene() {
+
+            fetch(API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    gene_id: document.getElementById("gene_id").value,
+                    gene_name: document.getElementById("gene_name").value,
+                    organism: document.getElementById("organism").value,
+                    chr_number: document.getElementById("chr_number").value,
+                    functional_annotation:
+                        document.getElementById("functional_annotation").value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText =
+                    data.message;
+            });
+        }
+
+        function getGenes() {
+
+            fetch(API)
+            .then(res => res.json())
+            .then(data => {
+
+                document.getElementById("output").innerText =
+                    JSON.stringify(data, null, 2);
+            });
+        }
+
+        function updateGene() {
+
+            const geneId =
+                document.getElementById("gene_id").value;
+
+            fetch(API + "/" + geneId, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    gene_name:
+                        document.getElementById("gene_name").value,
+                    organism:
+                        document.getElementById("organism").value,
+                    chr_number:
+                        document.getElementById("chr_number").value,
+                    functional_annotation:
+                        document.getElementById("functional_annotation").value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText =
+                    data.message;
+            });
+        }
+
+        function deleteGene() {
+
+            const geneId =
+                document.getElementById("gene_id").value;
+
+            fetch(API + "/" + geneId, {
+                method: "DELETE"
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("message").innerText =
+                    data.message;
+            });
+        }
+
+    </script>
+
+</body>
+</html>
