@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bioinformatics Sample Tracking System</title>
+</head>
+<body>
+
+    <h2>Insert Sample Details</h2>
+
+    <input type="text" id="sample_id" placeholder="Sample ID">
+    <br><br>
+
+    <input type="text" id="organism" placeholder="Organism">
+    <br><br>
+
+    <input type="date" id="collection_date">
+    <br><br>
+
+    <button onclick="addSample()">Add Sample</button>
+
+    <p id="msg"></p>
+
+    <hr>
+
+    <h2>View All Samples</h2>
+
+    <button onclick="loadSamples()">Show Samples</button>
+
+    <ul id="sampleList"></ul>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
